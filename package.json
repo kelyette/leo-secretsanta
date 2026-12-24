@@ -1,6 +1,7 @@
 {
 	"name": "leo-secretsanta",
 	"version": "0.0.1",
+	"homepage": "https://kelyette.github.io/leo-secretsanta",
 	"private": true,
 	"type": "module",
 	"imports": {
@@ -13,7 +14,8 @@
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"deploy": "gh-pages -d dist"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^8.0.1",
