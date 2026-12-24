@@ -22,7 +22,7 @@
 	let click = $state(false);
 	let clickCount = $state(0);
 	let scaleX = $derived<1 | -1>(pos.x > 50 ? -1 : 1);
-	const milestoneRate = 50;
+	const milestoneRate = 25;
 
 	const reachedMilestone = () => (
 		clickCount && clickCount % milestoneRate == 0 || false
