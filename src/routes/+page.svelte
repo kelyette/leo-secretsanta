@@ -9,6 +9,7 @@
     import PopCat from "#lib/components/PopCat.svelte";
     import Confetti from "#lib/components/Confetti.svelte";
     import { createSound } from "svelte-sound";
+    import ProfilePic from "#lib/components/ProfilePic.svelte";
 
 	let { data } = $props();
 	// svelte-ignore state_referenced_locally
@@ -78,6 +79,7 @@
 
 <div class="main-container">
 	<GiftWrap startMusic={() => music.play().catch(console.error)}/>
+	<ProfilePic/>
 	<Fih
 		path="fish2.png"
 		size={{x: 200}}
@@ -99,7 +101,7 @@
 	<Fih
 		path="fish4.png"
 		size={{x: 200}}
-		pos={{ x: 10, y: 70 }}
+		pos={{ x: 0, y: 70 }}
 		quote="There are only two ways to live your life. One is as though nothing is a miracle. The other is as fih."
 	/>
 	<PopCat

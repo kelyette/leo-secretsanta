@@ -24,6 +24,30 @@
     "rotationAmp": 8
   },
   {
+    "path": "kitty2.png",
+    "pos": {
+      "x": 46.09,
+      "y": 0.85
+    },
+    "size": {
+      "x": 100
+    },
+    "rotation": -10,
+    "rotationAmp": 8
+  },
+  {
+    "path": "kitty3.png",
+    "pos": {
+      "x": 22.86,
+      "y": 69.51
+    },
+    "size": {
+      "x": 60
+    },
+    "rotation": 10,
+    "rotationAmp": 8
+  },
+  {
     "path": "piffy.png",
     "pos": {
       "x": 62.34,

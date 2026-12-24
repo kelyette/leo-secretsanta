@@ -22,7 +22,7 @@
 	let click = $state(false);
 	let clickCount = $state(0);
 	let scaleX = $derived<1 | -1>(pos.x > 50 ? -1 : 1);
-	const milestoneRate = 25;
+	const milestoneRate = 5;
 
 	const reachedMilestone = () => (
 		clickCount && clickCount % milestoneRate == 0 || false
@@ -84,6 +84,12 @@
 		justify-content: center;
 		align-items: center;
 	}
+
+	.milestone-container div {
+		background: #fff;
+		border-radius: 99px;
+		padding: 10px;
+	}
 </style>
 
 <svelte:head>
@@ -116,6 +122,8 @@
 <Confetti shown={reachedMilestone()}/>
 {#if reachedMilestone()}
 <div class="milestone-container">
-	<h1>{clickCount} pops reached!!!!</h1>
+	<div>
+		<h1>{clickCount} pops reached!!!!</h1>
+	</div>
 </div>
 {/if}

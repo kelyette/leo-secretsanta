@@ -18,6 +18,8 @@
 
 	.snowflake {
 		font-size: var(--size);
+		z-index: 999;
+		pointer-events: none;
 		position: fixed;
 		color: #fff;
 		user-select: none;

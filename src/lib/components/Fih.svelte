@@ -65,8 +65,8 @@
 		position: fixed;
 		top: 0;
 		left: 0;
-		width: 100dvw;
-		height: 100dvh;
+		width: calc(100dvw / var(--zoom));
+		height: calc(100dvh / var(--zoom));
 		display: flex;
 		justify-content: center;
 		align-items: center;
@@ -87,6 +87,8 @@
 
 	.fih img:hover {
 		cursor: pointer;
+		animation: none;
+		transform: scale(110%);
 	}
 
 	.quote button {
