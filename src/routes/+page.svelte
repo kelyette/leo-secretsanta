@@ -52,12 +52,14 @@
 	.main-container {
 		width: 100%;
 		height: 100%;
+		--color1: #f7f9fa;
+		--color2: #f2f5f6;
 		background-image: repeating-linear-gradient(
 			-70deg,
-			transparent,
-			transparent 1rem,
-			#f3f3f3 1rem,
-			#f3f3f3 2rem
+			var(--color1),
+			var(--color1) 1rem,
+			var(--color2) 1rem,
+			var(--color2) 2rem
 		);
 		background-size: 200% 200%;
 		animation: background-anim 20s linear infinite

@@ -22,7 +22,7 @@
 	let click = $state(false);
 	let clickCount = $state(0);
 	let scaleX = $derived<1 | -1>(pos.x > 50 ? -1 : 1);
-	const milestoneRate = 5;
+	const milestoneRate = 25;
 
 	const reachedMilestone = () => (
 		clickCount && clickCount % milestoneRate == 0 || false
@@ -89,6 +89,7 @@
 		background: #fff;
 		border-radius: 99px;
 		padding: 10px;
+		box-shadow: 0px 0px 10px #999;
 	}
 </style>
 
@@ -123,7 +124,7 @@
 {#if reachedMilestone()}
 <div class="milestone-container">
 	<div>
-		<h1>{clickCount} pops reached!!!!</h1>
+		<h1>Reached {clickCount} pops!!!!</h1>
 	</div>
 </div>
 {/if}

@@ -70,19 +70,35 @@
 		animation-fill-mode: forwards;
 	}
 
-	.form-container {
+	.ui-container {
 		position: fixed;
-		z-index: 300;
-		width: 100%;
-		height: 100%;
 		display: flex;
+		flex-direction: column;
 		justify-content: center;
 		align-items: center;
+		width: 100%;
+		height: 100%;
+		top: 0;
+		left: 0;
+		z-index: 300;
+	}
+
+	.form-container {
+		z-index: 300;
+		flex-grow: 1;
+		display: flex;
+		justify-content: center;
 		flex-direction: column;
 	}
 
 	.form-container p {
 		margin: 0;
+	}
+
+	.info p {
+		color: #fff;
+		margin: 0;
+		font-size: 1.2rem;
 	}
 </style>
 
@@ -92,14 +108,21 @@
 	</div>
 </div> -->
 {#if !opened}
-<div class="form-container">
-	<form onsubmit={onSubmit}>
-		<input type="text" bind:value={name} placeholder="Name...">
-		<button type="submit" disabled={!name || name === ""}>Enter</button>
-	</form>
-	{#if entered === false}
-		<p>get lost lol</p>
-	{/if}
+<div class="ui-container">
+	<div class="form-container">
+		<form onsubmit={onSubmit}>
+			<input type="text" bind:value={name} placeholder="Name...">
+			<button type="submit" disabled={!name || name === ""}>Enter</button>
+		</form>
+		{#if entered === false}
+			<p>get lost lol</p>
+		{/if}
+	</div>
+	<div class="info">
+		<p>Use landscape mode!!!</p>
+		<p>Best viewed on desktop.</p>
+		<p>Try clicking on stuff :p</p>
+	</div>
 </div>
 {/if}
 <!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events -->
