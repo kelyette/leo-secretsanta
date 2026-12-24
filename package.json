@@ -1,7 +1,7 @@
 {
 	"name": "leo-secretsanta",
 	"version": "0.0.1",
-	"homepage": "https://kelyette.github.io/leo-secretsanta",
+	"homepage": "leo.spirogyra.xyz",
 	"private": true,
 	"type": "module",
 	"imports": {
