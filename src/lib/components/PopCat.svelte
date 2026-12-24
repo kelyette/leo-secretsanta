@@ -3,6 +3,7 @@
     import { asset } from "$app/paths";
     import type { AssetPath } from "$app/types";
 	import { createSound } from "svelte-sound";
+    import Confetti from "./Confetti.svelte";
 
 	let {
 		path1,
@@ -21,6 +22,11 @@
 	let click = $state(false);
 	let clickCount = $state(0);
 	let scaleX = $derived<1 | -1>(pos.x > 50 ? -1 : 1);
+	const milestoneRate = 50;
+
+	const reachedMilestone = () => (
+		clickCount && clickCount % milestoneRate == 0 || false
+	)
 
 	const clickSound = createSound(() => ({
 		src: '/pop.mp3',
@@ -45,7 +51,8 @@
 		click = true;
 		clickSound.play().catch(console.error)
 		clickCount++;
-		if (clickCount == 10) yaySound.play().catch(console.error);
+		if (reachedMilestone())
+			yaySound.play().catch(console.error);
 		moveRandom();
 		setTimeout(() => click = false, resetTime)
 	}
@@ -65,6 +72,17 @@
 
 	.click-counter p {
 		margin: 0;
+	}
+
+	.milestone-container {
+		position: fixed;
+		width: 100%;
+		height: 100%;
+		top: 0;
+		left: 0;
+		display: flex;
+		justify-content: center;
+		align-items: center;
 	}
 </style>
 
@@ -95,8 +113,9 @@
 	<p>Pop counter: {clickCount}</p>
 </div>
 {/if}
-{#if clickCount == 100}
+<Confetti shown={reachedMilestone()}/>
+{#if reachedMilestone()}
 <div class="milestone-container">
-	<h1>100 pops reached!!!!</h1>
+	<h1>{clickCount} pops reached!!!!</h1>
 </div>
 {/if}

@@ -1,11 +1,28 @@
 <script>
     import { asset } from "$app/paths";
 
-	let shown = $state(true);
+	let { shown = $bindable(false) } = $props();
+	let runId = $state(0);
+	let wasShown = $state(false);
+	let src = $derived(`${asset('confetti.gif')}?run=${runId}`)
 
-	setTimeout(() => {
-		shown = false;
-	}, 3500)
+	$effect(() => {
+		if (!shown) {
+			wasShown = false;
+			return;
+		}
+
+		if (!wasShown) {
+			wasShown = true;
+			runId++;
+		}
+
+		const timer = setTimeout(() => {
+			shown = false;
+		}, 3500);
+
+		return () => clearTimeout(timer);
+	})
 </script>
 
 <style>
@@ -26,6 +43,6 @@
 
 {#if shown}
 <div class="container">
-	<img src={asset('confetti.gif')} alt="">
+	<img src={src} alt="">
 </div>
 {/if}

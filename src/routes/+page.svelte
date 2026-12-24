@@ -8,6 +8,7 @@
     import Fih from "#lib/components/Fih.svelte";
     import PopCat from "#lib/components/PopCat.svelte";
     import Confetti from "#lib/components/Confetti.svelte";
+    import { createSound } from "svelte-sound";
 
 	let { data } = $props();
 	// svelte-ignore state_referenced_locally
@@ -23,8 +24,15 @@
 		})
 	}
 
-	const snowCount = 400;
+	const snowCount = 100;
 	const fallDuration = 10;
+
+	const music = createSound(() => ({
+		src: '/music.mp3',
+		volume: 0.5,
+		loop: true,
+		preload: true
+	}));
 	
 	// console.log(JSON.stringify(Array.from({ length: 50 }, (_, i): ImageData => { return {
 	// 	path: 'star.png',
@@ -68,13 +76,12 @@
 </svelte:head>
 
 <div class="main-container">
-	<!-- <GiftWrap/> -->
-	<Confetti/>
+	<GiftWrap startMusic={() => music.play().catch(console.error)}/>
 	<Fih
 		path="fish2.png"
 		size={{x: 200}}
-		pos={{ x: 62, y: 70 }}
-		quote="Water which is too pure, has no fish"
+		pos={{ x: 52, y: 70 }}
+		quote="Water which is too pure, has no fih"
 	/>
 	<Fih
 		path="fish1.png"
@@ -82,11 +89,23 @@
 		pos={{ x: 10, y: 2.5 }}
 		quote="No human being, however great, or powerful, was ever free as a fih."
 	/>
+	<Fih
+		path="fish3.png"
+		size={{x: 200}}
+		pos={{ x: 80, y: 20 }}
+		quote="Be the fih you want to see in the world..."
+	/>
+	<Fih
+		path="fish4.png"
+		size={{x: 200}}
+		pos={{ x: 10, y: 70 }}
+		quote="There are only two ways to live your life. One is as though nothing is a miracle. The other is as fih."
+	/>
 	<PopCat
 		path1="popcat-closed.png"
 		path2="popcat-open.png"
-		pos={{ x: 30, y: 40 }}
-		size={{ x: 200 }}
+		pos={{ x: 0, y: 30 }}
+		size={{ x: 80 }}
 	/>
 	{#each imgs as img, i}
 		<Image

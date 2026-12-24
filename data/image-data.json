@@ -2,8 +2,8 @@
   {
     "path": "kitty1.png",
     "pos": {
-      "x": 83.35,
-      "y": 64.04
+      "x": 79.75,
+      "y": 77.64
     },
     "size": {
       "x": 50
@@ -26,8 +26,8 @@
   {
     "path": "piffy.png",
     "pos": {
-      "x": 83.17,
-      "y": 12.04
+      "x": 62.34,
+      "y": 0.97
     },
     "size": {
       "x": 100
@@ -57,19 +57,21 @@
       "x": 120
     },
     "rotation": -5,
-    "rotationAmp": 8
+    "rotationAmp": 8,
+    "flipped": true
   },
   {
     "path": "fish1.png",
     "pos": {
-      "x": 88.14,
-      "y": 32.08
+      "x": 85.18,
+      "y": 55.76
     },
     "size": {
       "x": 150
     },
     "rotation": 0,
-    "rotationAmp": 8
+    "rotationAmp": 8,
+    "flipped": true
   },
   {
     "path": "star.png",

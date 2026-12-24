@@ -19,5 +19,6 @@ export type ImageData = {
 	pos: Pos,
 	size: { x: number, y?: number },
 	rotation?: number,
-	rotationAmp?: number
+	rotationAmp?: number,
+	flipped?: boolean
 }
