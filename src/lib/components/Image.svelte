@@ -23,8 +23,6 @@
 		onCommit?: () => void
 	} = $props();
 
-	console.log(`id ${id} flipped: ${flipped}`)
-
 	let innerWidth = $state(0);
 	let innerHeight = $state(0);
 	let dragging = $state(false);

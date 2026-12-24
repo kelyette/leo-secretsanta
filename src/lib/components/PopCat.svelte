@@ -10,7 +10,7 @@
 		path2,
 		pos,
 		size,
-		resetTime = 150
+		resetTime = 400
 	}: {
 		path1: AssetPath,
 		path2: AssetPath,
