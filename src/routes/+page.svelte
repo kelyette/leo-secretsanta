@@ -1,0 +1,113 @@
+<script lang="ts">
+	import "#lib/index.css"
+	import Snow from "#lib/components/Snow.svelte";
+    import Title from "#lib/components/Title.svelte";
+    import GiftWrap from "#lib/components/GiftWrap.svelte";
+    import Image from "#lib/components/Image.svelte";
+	import { roundTo, type ImageData } from "#lib/utils.ts";
+    import Fih from "#lib/components/Fih.svelte";
+    import PopCat from "#lib/components/PopCat.svelte";
+    import Confetti from "#lib/components/Confetti.svelte";
+
+	let { data } = $props();
+	// svelte-ignore state_referenced_locally
+	let imgs = $state<ImageData[]>(data.imgs);
+	let status = $state('');
+
+	async function save() {
+		status = 'Saving...';
+		const res = await fetch('/imgs', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(imgs)
+		})
+	}
+
+	const snowCount = 400;
+	const fallDuration = 10;
+	
+	// console.log(JSON.stringify(Array.from({ length: 50 }, (_, i): ImageData => { return {
+	// 	path: 'star.png',
+	// 	pos: { x: 50, y: 50 },
+	// 	size: { x: roundTo(Math.random() * 15 + 20, 2) },
+	// 	rotation: roundTo(Math.random() * 360, 2),
+	// 	rotationAmp: roundTo(Math.random() * 10 + 15, 2)
+	// }})))
+</script>
+
+<style>
+	@keyframes background-anim {
+		100% { background-position: 100%; }
+	}
+
+	.main-container {
+		width: 100%;
+		height: 100%;
+		background-image: repeating-linear-gradient(
+			-70deg,
+			transparent,
+			transparent 1rem,
+			#f3f3f3 1rem,
+			#f3f3f3 2rem
+		);
+		background-size: 200% 200%;
+		animation: background-anim 20s linear infinite
+	}
+
+	.submit-data {
+		position: fixed;
+		right: 0;
+		bottom: 0;
+	}
+</style>
+
+<svelte:head>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+	<link href="https://fonts.googleapis.com/css2?family=Henny+Penny&family=Imperial+Script&display=swap" rel="stylesheet">
+</svelte:head>
+
+<div class="main-container">
+	<!-- <GiftWrap/> -->
+	<Confetti/>
+	<Fih
+		path="fish2.png"
+		size={{x: 200}}
+		pos={{ x: 62, y: 70 }}
+		quote="Water which is too pure, has no fish"
+	/>
+	<Fih
+		path="fish1.png"
+		size={{x: 200}}
+		pos={{ x: 10, y: 2.5 }}
+		quote="No human being, however great, or powerful, was ever free as a fih."
+	/>
+	<PopCat
+		path1="popcat-closed.png"
+		path2="popcat-open.png"
+		pos={{ x: 30, y: 40 }}
+		size={{ x: 200 }}
+	/>
+	{#each imgs as img, i}
+		<Image
+			id={i.toString()}
+			imagePath={img.path}
+			bind:pos={img.pos}
+			size={img.size}
+			rotation={img.rotation}
+			rotationAmp={img.rotationAmp}
+		/>
+	{/each}
+	{#each {length: snowCount} as _,i}
+		<Snow
+			size={roundTo(Math.random() * 5 + 10, 2)}
+			baseLeft={roundTo(Math.random() * 100, 2)}
+			swayAmp={roundTo(Math.random() + 1, 2)}
+			fallDuration={fallDuration}
+			fallDelay={roundTo(-Math.random() * fallDuration, 2)}
+			swayDelay={roundTo(-Math.random() * fallDuration, 2)}
+		/>
+	{/each}
+	<Title/>
+	<button class="submit-data" onclick={save}>Save</button>
+</div>

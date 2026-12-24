@@ -1,0 +1,674 @@
+[
+  {
+    "path": "kitty1.png",
+    "pos": {
+      "x": 83.35,
+      "y": 64.04
+    },
+    "size": {
+      "x": 50
+    },
+    "rotation": 20,
+    "rotationAmp": 10
+  },
+  {
+    "path": "kitty1.png",
+    "pos": {
+      "x": 12.23,
+      "y": 28.28
+    },
+    "size": {
+      "x": 30
+    },
+    "rotation": -10,
+    "rotationAmp": 8
+  },
+  {
+    "path": "piffy.png",
+    "pos": {
+      "x": 83.17,
+      "y": 12.04
+    },
+    "size": {
+      "x": 100
+    },
+    "rotation": -20,
+    "rotationAmp": 8
+  },
+  {
+    "path": "smirk.png",
+    "pos": {
+      "x": 31.23,
+      "y": 81.55
+    },
+    "size": {
+      "x": 100
+    },
+    "rotation": 5,
+    "rotationAmp": 4
+  },
+  {
+    "path": "fish2.png",
+    "pos": {
+      "x": 2.6,
+      "y": 50.59
+    },
+    "size": {
+      "x": 120
+    },
+    "rotation": -5,
+    "rotationAmp": 8
+  },
+  {
+    "path": "fish1.png",
+    "pos": {
+      "x": 88.14,
+      "y": 32.08
+    },
+    "size": {
+      "x": 150
+    },
+    "rotation": 0,
+    "rotationAmp": 8
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 46.09,
+      "y": 0.87
+    },
+    "size": {
+      "x": 24.91
+    },
+    "rotation": 91.46,
+    "rotationAmp": 18.96
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 87.95,
+      "y": 73.48
+    },
+    "size": {
+      "x": 23.9
+    },
+    "rotation": 136.65,
+    "rotationAmp": 17.37
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 13.74,
+      "y": 59.93
+    },
+    "size": {
+      "x": 21.36
+    },
+    "rotation": 42.93,
+    "rotationAmp": 22.66
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 88.38,
+      "y": 39.26
+    },
+    "size": {
+      "x": 19.25
+    },
+    "rotation": 254.79,
+    "rotationAmp": 20.01
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 79.37,
+      "y": 29.16
+    },
+    "size": {
+      "x": 25.45
+    },
+    "rotation": 153.31,
+    "rotationAmp": 16.98
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 81.29,
+      "y": 50.68
+    },
+    "size": {
+      "x": 19.09
+    },
+    "rotation": 12.71,
+    "rotationAmp": 22.91
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 72.51,
+      "y": 9.13
+    },
+    "size": {
+      "x": 25.31
+    },
+    "rotation": 354.78,
+    "rotationAmp": 21.41
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 88.94,
+      "y": 20.42
+    },
+    "size": {
+      "x": 24.06
+    },
+    "rotation": 29.21,
+    "rotationAmp": 17.65
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 92.76,
+      "y": 53.75
+    },
+    "size": {
+      "x": 27.3
+    },
+    "rotation": 340.23,
+    "rotationAmp": 24.88
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 94.99,
+      "y": 34.34
+    },
+    "size": {
+      "x": 18.13
+    },
+    "rotation": 187.57,
+    "rotationAmp": 17.08
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 94,
+      "y": 63.69
+    },
+    "size": {
+      "x": 27.7
+    },
+    "rotation": 25.81,
+    "rotationAmp": 22.26
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 78.79,
+      "y": 72.92
+    },
+    "size": {
+      "x": 26.08
+    },
+    "rotation": 194.62,
+    "rotationAmp": 24.61
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 68.32,
+      "y": 75.85
+    },
+    "size": {
+      "x": 25.43
+    },
+    "rotation": 61.68,
+    "rotationAmp": 20.06
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 38.77,
+      "y": 82.63
+    },
+    "size": {
+      "x": 21.78
+    },
+    "rotation": 143.4,
+    "rotationAmp": 22.89
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 10.48,
+      "y": 46.73
+    },
+    "size": {
+      "x": 17.77
+    },
+    "rotation": 172.72,
+    "rotationAmp": 24.87
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 17.91,
+      "y": 31.08
+    },
+    "size": {
+      "x": 19.38
+    },
+    "rotation": 300.02,
+    "rotationAmp": 18.08
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 18.53,
+      "y": 76.36
+    },
+    "size": {
+      "x": 25.02
+    },
+    "rotation": 34.64,
+    "rotationAmp": 17.25
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 28.68,
+      "y": 92.3
+    },
+    "size": {
+      "x": 17.29
+    },
+    "rotation": 313.5,
+    "rotationAmp": 21
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 84.41,
+      "y": 13.59
+    },
+    "size": {
+      "x": 17.57
+    },
+    "rotation": 258.21,
+    "rotationAmp": 24.22
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 87.83,
+      "y": 90.34
+    },
+    "size": {
+      "x": 22.55
+    },
+    "rotation": 251.79,
+    "rotationAmp": 22.19
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 5.09,
+      "y": 65.92
+    },
+    "size": {
+      "x": 26.92
+    },
+    "rotation": 247.72,
+    "rotationAmp": 17.49
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 2.66,
+      "y": 41.49
+    },
+    "size": {
+      "x": 27.54
+    },
+    "rotation": 166.22,
+    "rotationAmp": 17.49
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 12.37,
+      "y": 79.07
+    },
+    "size": {
+      "x": 20.34
+    },
+    "rotation": 4.01,
+    "rotationAmp": 15.6
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 30.3,
+      "y": 80.8
+    },
+    "size": {
+      "x": 22.21
+    },
+    "rotation": 10.83,
+    "rotationAmp": 18.2
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 50.98,
+      "y": 81.83
+    },
+    "size": {
+      "x": 21.68
+    },
+    "rotation": 157.55,
+    "rotationAmp": 20.59
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 55.07,
+      "y": 90.19
+    },
+    "size": {
+      "x": 22.32
+    },
+    "rotation": 0.95,
+    "rotationAmp": 23.36
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 52.08,
+      "y": 8.33
+    },
+    "size": {
+      "x": 18.04
+    },
+    "rotation": 79.29,
+    "rotationAmp": 20.85
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 57.27,
+      "y": 13.88
+    },
+    "size": {
+      "x": 21.17
+    },
+    "rotation": 281.25,
+    "rotationAmp": 21.67
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 30.1,
+      "y": 12.19
+    },
+    "size": {
+      "x": 21.11
+    },
+    "rotation": 343.33,
+    "rotationAmp": 16.44
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 35.38,
+      "y": 2.1
+    },
+    "size": {
+      "x": 22.57
+    },
+    "rotation": 0.09,
+    "rotationAmp": 23.6
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 61.91,
+      "y": 3.8
+    },
+    "size": {
+      "x": 23.29
+    },
+    "rotation": 8.14,
+    "rotationAmp": 16.44
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 94.52,
+      "y": 84.86
+    },
+    "size": {
+      "x": 27.9
+    },
+    "rotation": 15.32,
+    "rotationAmp": 20.54
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 77.42,
+      "y": 3.63
+    },
+    "size": {
+      "x": 20.18
+    },
+    "rotation": 172.99,
+    "rotationAmp": 19.65
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 86.71,
+      "y": 6.88
+    },
+    "size": {
+      "x": 19.92
+    },
+    "rotation": 330.23,
+    "rotationAmp": 17.89
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 96.22,
+      "y": 17.88
+    },
+    "size": {
+      "x": 23.02
+    },
+    "rotation": 339.1,
+    "rotationAmp": 24.83
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 97.01,
+      "y": 3.96
+    },
+    "size": {
+      "x": 23.33
+    },
+    "rotation": 89.61,
+    "rotationAmp": 22.57
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 43.76,
+      "y": 10.41
+    },
+    "size": {
+      "x": 24.74
+    },
+    "rotation": 110.17,
+    "rotationAmp": 19.66
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 74.8,
+      "y": 89.51
+    },
+    "size": {
+      "x": 19.98
+    },
+    "rotation": 212.88,
+    "rotationAmp": 18.02
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 21.74,
+      "y": 88.99
+    },
+    "size": {
+      "x": 27.3
+    },
+    "rotation": 85.06,
+    "rotationAmp": 18.1
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 64.91,
+      "y": 89.92
+    },
+    "size": {
+      "x": 27.01
+    },
+    "rotation": 16.7,
+    "rotationAmp": 24.63
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 41.66,
+      "y": 92.92
+    },
+    "size": {
+      "x": 25.48
+    },
+    "rotation": 129.87,
+    "rotationAmp": 24.2
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 5.19,
+      "y": 80.1
+    },
+    "size": {
+      "x": 21.94
+    },
+    "rotation": 90.82,
+    "rotationAmp": 18.16
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 2.31,
+      "y": 90.51
+    },
+    "size": {
+      "x": 27.72
+    },
+    "rotation": 48.2,
+    "rotationAmp": 15.13
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 2.72,
+      "y": 7.07
+    },
+    "size": {
+      "x": 18.18
+    },
+    "rotation": 341.73,
+    "rotationAmp": 19.4
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 16.05,
+      "y": 21.24
+    },
+    "size": {
+      "x": 18.58
+    },
+    "rotation": 194.69,
+    "rotationAmp": 23.94
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 19.72,
+      "y": 5.35
+    },
+    "size": {
+      "x": 22.86
+    },
+    "rotation": 289.42,
+    "rotationAmp": 16.32
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 5.86,
+      "y": 24.71
+    },
+    "size": {
+      "x": 26.82
+    },
+    "rotation": 86.81,
+    "rotationAmp": 16.54
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 1.47,
+      "y": 58.59
+    },
+    "size": {
+      "x": 22.98
+    },
+    "rotation": 33.39,
+    "rotationAmp": 18.83
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 11.95,
+      "y": 91.1
+    },
+    "size": {
+      "x": 16.43
+    },
+    "rotation": 29.18,
+    "rotationAmp": 22
+  },
+  {
+    "path": "star.png",
+    "pos": {
+      "x": 9.99,
+      "y": 11.72
+    },
+    "size": {
+      "x": 26.02
+    },
+    "rotation": 166.75,
+    "rotationAmp": 17.46
+  }
+]

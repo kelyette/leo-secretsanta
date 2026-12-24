@@ -1,0 +1,12 @@
+html, body {
+	width: 100dvw;
+	height: 100dvh;
+	margin: 0;
+	padding: 0;
+	background: #f7f7f7;
+	overflow: hidden;
+	font-family: "Henny Penny", system-ui;
+	font-weight: 400;
+	font-style: normal;
+	user-select: none;
+}
