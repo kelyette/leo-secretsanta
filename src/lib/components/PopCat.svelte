@@ -65,6 +65,10 @@
 		moveRandom();
 		setTimeout(() => click = false, resetTime)
 	}
+
+	const nextMilestone = () => (
+		clickCount - (clickCount % milestoneRate) + milestoneRate
+	)
 </script>
 
 <style>
@@ -81,6 +85,7 @@
 
 	.click-counter p {
 		margin: 0;
+		font-size: 1.3rem;
 	}
 
 	.milestone-container {
@@ -125,7 +130,7 @@
 </div>
 {#if clickCount > 0}
 <div class="click-counter">
-	<p>Pop counter: {clickCount}</p>
+	<p>Pop counter: {clickCount} / {nextMilestone()}</p>
 </div>
 {/if}
 <Confetti
