@@ -37,10 +37,6 @@
 		background: white;
 	}
 
-	.toggles-toggle button p {
-		margin-top: -0.6rem;
-	}
-
 	.toggles {
 		font-size: 0.9rem;
 		display: flex;
@@ -77,17 +73,13 @@
 	}
 
 	.toggles-toggle button {
-		font-size: 1.5rem;
+		font-size: 1rem;
 		border: none;
 		border-radius: 1000px;
 		aspect-ratio: 1/1;
 		padding: 5px;
 		height: auto;
 		background: white;
-	}
-
-	.toggles-toggle button p {
-		margin-top: -0.6rem;
 	}
 
 	.toggles {
@@ -113,7 +105,7 @@
 <div class="toggles-container" style:--toggleShown={showControls ? "0" : "-1"}>
 	<div class="toggles-toggle">
 		<button onclick={() => showControls = !showControls}>
-			<p>{showControls ? ">" : "<"}</p>
+			{showControls ? ">" : "<"}
 		</button>
 	</div>
 	<div class="toggles">
