@@ -92,7 +92,7 @@
 	}
 
 	.form-container form * {
-		font-size: 1.1rem;
+		font-size: max(16px, 1.1rem);
 		font-family: inherit;
 	}
 
