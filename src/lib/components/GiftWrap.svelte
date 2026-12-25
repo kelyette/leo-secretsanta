@@ -130,7 +130,8 @@
 	</div>
 	<div class="info">
 		<p>Use landscape mode!!!</p>
-		<p>Best viewed on desktop.</p>
+		<p>Best viewed on desktop</p>
+		<p>Volume up!</p>
 		<p>Try clicking on stuff :p</p>
 		<p>Disclaimer: graphic design isn't my thing</p>
 	</div>
