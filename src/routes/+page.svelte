@@ -35,6 +35,7 @@
 	const snowCount = 100;
 	const fallDuration = 10;
 	let snowEnabled = $state(true);
+	let doAnimate = $state(true);
 
 	const music = createSound(() => ({
 		src: '/music.mp3',
@@ -88,18 +89,24 @@
 		animation: background-anim 20s linear infinite
 	}
 
-	.toggle-snow {
+	.toggles {
 		position: fixed;
+		font-size: 0.9rem;
+		z-index: 999;
+		bottom: 0;
+		right: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		margin: 5px;
+	}
+	
+	.toggles button {
 		font-family: inherit;
 		background: white;
 		border: none;
 		border-radius: 20px;
-		font-size: 0.9rem;
-		z-index: 999;
-		margin: 5px;
 		padding: 6px;
-		bottom: 0;
-		right: 0;
 	}
 
 	/* .submit-data {
@@ -156,6 +163,7 @@
 			imagePath={img.path}
 			bind:pos={img.pos}
 			size={img.size}
+			doAnimate={img.path !== 'star.png' || doAnimate}
 			rotation={img.rotation}
 			rotationAmp={img.rotationAmp}
 			effect={img.effect ? effects[img.effect] : undefined}
@@ -174,6 +182,9 @@
 	{/each}
 	{/if}
 	<Title/>
-	<button class="toggle-snow" onclick={() => snowEnabled = !snowEnabled}>{snowEnabled ? "Disable" : "Enable"} snow</button>
+	<div class="toggles">
+		<button class="toggle-snow" onclick={() => snowEnabled = !snowEnabled}>{snowEnabled ? "Disable" : "Enable"} snow</button>
+		<button class="toggle-anim" onclick={() => doAnimate = !doAnimate}>{doAnimate ? "Reduce" : "Increase"} animations</button>
+	</div>
 	<!-- <button class="submit-data" onclick={save}>Save</button> -->
 </div>

@@ -8,6 +8,7 @@
 		imagePath,
 		pos = $bindable({ x: 0, y: 0 }),
 		size,
+		doAnimate,
 		rotation = 0,
 		rotationAmp = 2,
 		flipped = false,
@@ -18,6 +19,7 @@
 		imagePath: AssetPath,
 		pos: Pos,
 		size: { x: number, y?: number },
+		doAnimate?: boolean,
 		rotation?: number,
 		rotationAmp?: number,
 		flipped?: boolean,
@@ -60,10 +62,14 @@
 		z-index: 30;
 	}
 	
-	.image img {
+	.animate {
 		animation: rotate 1s steps(2, end) var(--delay) infinite;
+	}
+	
+	.image img {
 		width: 100%;
 		height: 100%;
+		rotate: var(--rotation);
 	}
 
 	@keyframes rotate {
@@ -75,7 +81,7 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
-	class="image"
+	class={`image ${doAnimate ? "animate" : ""}`}
 	style:top={pos.y}%
 	style:left={pos.x}%
 	style:width={size.x}px
