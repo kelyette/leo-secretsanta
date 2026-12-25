@@ -13,7 +13,7 @@
 
 	const onSubmit = (e: SubmitEvent) => {
 		e.preventDefault();
-		if (name == "leo") {
+		if (name.trim().toLowerCase() == "leo") {
 			openSound.play().catch(console.error);
 			opened = true;
 			entered = true;
@@ -46,7 +46,7 @@
 	.left-pane,
 	.right-pane {
 		z-index: 200;
-		background: red;
+		background: rgb(156, 37, 37);
 		position: fixed;
 		width: 50%;
 		height: 100%;
@@ -95,6 +95,9 @@
 		margin: 0;
 	}
 
+	.info {
+		text-align: center;
+	}
 	.info p {
 		color: #fff;
 		margin: 0;
@@ -102,11 +105,6 @@
 	}
 </style>
 
-<!-- <div class="gift-wrap" onclick={() => opened = true }>
-	<!-- <div class="question-container">
-		<input type="text"/>
-	</div>
-</div> -->
 {#if !opened}
 <div class="ui-container">
 	<div class="form-container">
@@ -122,6 +120,7 @@
 		<p>Use landscape mode!!!</p>
 		<p>Best viewed on desktop.</p>
 		<p>Try clicking on stuff :p</p>
+		<p>Disclaimer: graphic design isn't my thing</p>
 	</div>
 </div>
 {/if}

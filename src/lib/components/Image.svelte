@@ -11,6 +11,7 @@
 		rotation = 0,
 		rotationAmp = 2,
 		flipped = false,
+		effect,
 		onCommit,
 	}: {
 		id: string,
@@ -19,7 +20,8 @@
 		size: { x: number, y?: number },
 		rotation?: number,
 		rotationAmp?: number,
-		flipped?: boolean
+		flipped?: boolean,
+		effect?: () => void,
 		onCommit?: () => void
 	} = $props();
 
@@ -82,6 +84,7 @@
 	style:--rotation-amp={rotationAmp}deg
 	style:--delay={delay}s
 	style:transform={`scale(${flipped ? "-1" : "1"})`}
+	// onmousedown={effect}
 	onpointerdown={onMouseDown}
 	onpointermove={onMouseMove}
 	onpointerup={onMouseUp}

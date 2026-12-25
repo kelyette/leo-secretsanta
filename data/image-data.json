@@ -3,7 +3,7 @@
     "path": "kitty1.png",
     "pos": {
       "x": 79.75,
-      "y": 77.64
+      "y": 83.44
     },
     "size": {
       "x": 50
@@ -32,8 +32,9 @@
     "size": {
       "x": 100
     },
-    "rotation": -10,
-    "rotationAmp": 8
+    "rotation": 2,
+    "rotationAmp": 8,
+    "effect": "hohoho"
   },
   {
     "path": "kitty3.png",
@@ -60,6 +61,18 @@
     "rotationAmp": 8
   },
   {
+    "path": "batman.png",
+    "pos": {
+      "x": 15.5,
+      "y": 81.34
+    },
+    "size": {
+      "x": 60
+    },
+    "rotation": 0,
+    "rotationAmp": 8
+  },
+  {
     "path": "smirk.png",
     "pos": {
       "x": 31.23,
@@ -69,7 +82,46 @@
       "x": 100
     },
     "rotation": 5,
+    "rotationAmp": 4,
+    "effect": "boom"
+  },
+  {
+    "path": "clayguy.png",
+    "pos": {
+      "x": 90.12,
+      "y": 73.58
+    },
+    "size": {
+      "x": 60
+    },
+    "rotation": 5,
+    "rotationAmp": 4,
+    "effect": "boom"
+  },
+  {
+    "path": "dog.png",
+    "pos": {
+      "x": 73.22,
+      "y": 61.23
+    },
+    "size": {
+      "x": 60
+    },
+    "rotation": 5,
     "rotationAmp": 4
+  },
+  {
+    "path": "moon.png",
+    "pos": {
+      "x": 0.8,
+      "y": 10.29
+    },
+    "size": {
+      "x": 80
+    },
+    "rotation": 5,
+    "rotationAmp": 4,
+    "effect": "boom"
   },
   {
     "path": "fish2.png",

@@ -1,7 +1,7 @@
 <style>
 	.title-box {
 		position: fixed;
-		top: 50px;
+		top: 10%;
 		width: 100%;
 		display: flex;
 		justify-content: center;

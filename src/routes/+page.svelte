@@ -10,11 +10,13 @@
     import Confetti from "#lib/components/Confetti.svelte";
     import { createSound } from "svelte-sound";
     import ProfilePic from "#lib/components/ProfilePic.svelte";
+    import Launcher from "#lib/components/Launcher.svelte";
 
 	let { data } = $props();
 	// svelte-ignore state_referenced_locally
 	let imgs = $state<ImageData[]>(data.imgs);
 	let status = $state('');
+	let launchRef: Launcher | undefined;
 
 	async function save() {
 		status = 'Saving...';
@@ -30,18 +32,33 @@
 
 	const music = createSound(() => ({
 		src: '/music.mp3',
-		volume: 0.5,
+		volume: 0.2,
 		loop: true,
 		preload: true
 	}));
+
+	const boom = createSound(() => ({
+		src: '/vine-boom.mp3',
+		preload: true
+	}));
+
+	const hohoho = createSound(() => ({
+		src: '/hohoho.mp3',
+		preload: true
+	}))
+
+	const effects: Record<string, () => void> = {
+		boom: () => { boom.play().catch(console.error)},
+		hohoho: () => { hohoho.play().catch(console.error) }
+	};
 	
-	// console.log(JSON.stringify(Array.from({ length: 50 }, (_, i): ImageData => { return {
-	// 	path: 'star.png',
-	// 	pos: { x: 50, y: 50 },
-	// 	size: { x: roundTo(Math.random() * 15 + 20, 2) },
-	// 	rotation: roundTo(Math.random() * 360, 2),
-	// 	rotationAmp: roundTo(Math.random() * 10 + 15, 2)
-	// }})))
+	/* console.log(JSON.stringify(Array.from({ length: 50 }, (_, i): ImageData => { return {
+		path: 'star.png',
+		pos: { x: 50, y: 50 },
+		size: { x: roundTo(Math.random() * 15 + 20, 2) },
+		rotation: roundTo(Math.random() * 360, 2),
+		rotationAmp: roundTo(Math.random() * 10 + 15, 2)
+	}}))) */
 </script>
 
 <style>
@@ -81,7 +98,8 @@
 
 <div class="main-container">
 	<GiftWrap startMusic={() => music.play().catch(console.error)}/>
-	<ProfilePic/>
+	<Launcher bind:this={launchRef}/>
+	<ProfilePic launch={() => launchRef?.launch()}/>
 	<Fih
 		path="fish2.png"
 		size={{x: 200}}
@@ -98,7 +116,7 @@
 		path="fish3.png"
 		size={{x: 200}}
 		pos={{ x: 80, y: 20 }}
-		quote="Be the fih you want to see in the world..."
+		quote="Be the fih you want to see in the world"
 	/>
 	<Fih
 		path="fish4.png"
@@ -109,7 +127,7 @@
 	<PopCat
 		path1="popcat-closed.png"
 		path2="popcat-open.png"
-		pos={{ x: 0, y: 30 }}
+		pos={{ x: 42, y: 80 }}
 		size={{ x: 80 }}
 	/>
 	{#each imgs as img, i}
@@ -120,6 +138,7 @@
 			size={img.size}
 			rotation={img.rotation}
 			rotationAmp={img.rotationAmp}
+			effect={img.effect ? effects[img.effect] : undefined}
 		/>
 	{/each}
 	{#each {length: snowCount} as _,i}

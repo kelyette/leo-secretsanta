@@ -3,6 +3,8 @@
     import type { AssetPath } from "$app/types";
     import { createSound, type ReactiveSound } from "svelte-sound";
 
+	let { launch }: { launch: () => void } = $props();
+
 	const baseSize = 200;
 	const sizeMult = 1.1;
 	const pity = 20;
@@ -34,6 +36,7 @@
 	const onClick = () => {
 		if (size != baseSize) return;
 		playRandomMeow();
+		launch();
 		clicks++;
 	}
 </script>
