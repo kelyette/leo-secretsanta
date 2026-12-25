@@ -37,6 +37,7 @@
 	let popCatShowOnTop = $state(false);
 	let launchRef: Launcher | undefined;
 	let playMusic = $state(true);
+	let canPlayMusic = $state(false);
 	let showControls = $state(true);
 	let wrapShown = $state(true);
 
@@ -121,7 +122,7 @@
 <div class={`main-container ${doAnimate ? 'background-anim' : ''}`}>
 	{#if wrapShown}
 	<GiftWrap
-		startMusic={() => {if (playMusic) music.play().catch(console.error); showControls = false}}
+		startMusic={() => { if (playMusic) music.play().catch(console.error); showControls = false; canPlayMusic = true }}
 		onanimationend={() => { popCatShowOnTop = true }}
 		bind:shown={wrapShown}
 	/>
@@ -189,6 +190,7 @@
 		bind:snowEnabled={snowEnabled}
 		bind:doAnimate={doAnimate}
 		bind:playMusic={playMusic}
+		canPlayMusic={canPlayMusic}
 		music={music}
 	/>
 	<!-- <button class="submit-data" onclick={save}>Save</button> -->

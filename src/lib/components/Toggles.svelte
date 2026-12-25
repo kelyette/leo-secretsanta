@@ -4,6 +4,7 @@
 		snowEnabled = $bindable(true),
 		doAnimate = $bindable(true),
 		playMusic = $bindable(true),
+		canPlayMusic = false,
 		music
 	} = $props();
 </script>
@@ -119,7 +120,7 @@
 			playMusic = !playMusic;
 			if (!playMusic)
 				music.stop();
-			else
+			else if (canPlayMusic)
 				music.play().catch(console.error);
 		}}
 		>
