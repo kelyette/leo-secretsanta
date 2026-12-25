@@ -7,25 +7,30 @@
 	import { roundTo, type ImageData } from "#lib/utils.ts";
     import Fih from "#lib/components/Fih.svelte";
     import PopCat from "#lib/components/PopCat.svelte";
-    import Confetti from "#lib/components/Confetti.svelte";
     import { createSound } from "svelte-sound";
     import ProfilePic from "#lib/components/ProfilePic.svelte";
     import Launcher from "#lib/components/Launcher.svelte";
+	import { onMount } from "svelte";
 
-	let { data } = $props();
 	// svelte-ignore state_referenced_locally
-	let imgs = $state<ImageData[]>(data.imgs);
+	let imgs = $state<ImageData[]>();
 	let status = $state('');
 	let launchRef: Launcher | undefined;
 
-	async function save() {
+	onMount(async () => {
+		const res = await fetch('/image-data.json');
+		if (res.ok)
+			imgs = await res.json();
+	})
+
+	/*async function save() {
 		status = 'Saving...';
 		const res = await fetch('/imgs', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(imgs)
 		})
-	}
+	}*/
 
 	const snowCount = 100;
 	const fallDuration = 10;
@@ -82,11 +87,11 @@
 		animation: background-anim 20s linear infinite
 	}
 
-	.submit-data {
+	/* .submit-data {
 		position: fixed;
 		right: 0;
 		bottom: 0;
-	}
+	} */
 </style>
 
 <svelte:head>
@@ -152,5 +157,5 @@
 		/>
 	{/each}
 	<Title/>
-	<button class="submit-data" onclick={save}>Save</button>
+	<!-- <button class="submit-data" onclick={save}>Save</button> -->
 </div>

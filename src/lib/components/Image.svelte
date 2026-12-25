@@ -84,11 +84,11 @@
 	style:--rotation-amp={rotationAmp}deg
 	style:--delay={delay}s
 	style:transform={`scale(${flipped ? "-1" : "1"})`}
-	// onmousedown={effect}
-	onpointerdown={onMouseDown}
-	onpointermove={onMouseMove}
-	onpointerup={onMouseUp}
-	onpointercancel={onMouseUp}
+	onmousedown={effect}
+	// onpointerdown={onMouseDown}
+	// onpointermove={onMouseMove}
+	// onpointerup={onMouseUp}
+	// onpointercancel={onMouseUp}
 >
 	<img src={asset(imagePath)} alt={id} draggable="false"/>
 </div>
