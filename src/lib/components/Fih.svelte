@@ -77,8 +77,8 @@
 		top: 50%;
 		left: 50%;
 		width: 50rem;
-		background: #fff;
-		box-shadow: 1px 1px 6px #ccc;
+		background: #325439;
+		box-shadow: 0px 0px 12px #333;
 		border-radius: 1000px;
 		animation: openquote 500ms linear;
 		animation-fill-mode: forwards;

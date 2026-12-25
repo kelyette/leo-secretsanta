@@ -86,10 +86,10 @@
 	}
 
 	.milestone-container div {
-		background: #fff;
+		background: #325439;
 		border-radius: 99px;
 		padding: 10px;
-		box-shadow: 0px 0px 10px #999;
+		box-shadow: 0px 0px 10px #333;
 	}
 </style>
 

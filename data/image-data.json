@@ -98,6 +98,19 @@
     "flipped": true
   },
   {
+    "path": "tree.png",
+    "pos": {
+      "x": 15.2,
+      "y": 40.14
+    },
+    "size": {
+      "x": 50
+    },
+    "rotation": 0,
+    "rotationAmp": 4,
+    "flipped": true
+  },
+  {
     "path": "star.png",
     "pos": {
       "x": 46.09,

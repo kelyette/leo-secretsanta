@@ -52,8 +52,8 @@
 	.main-container {
 		width: 100%;
 		height: 100%;
-		--color1: #f7f9fa;
-		--color2: #f2f5f6;
+		--color1: #4d2e2e;
+		--color2: #325439;
 		background-image: repeating-linear-gradient(
 			-70deg,
 			var(--color1),
