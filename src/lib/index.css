@@ -16,6 +16,11 @@ html, body {
 	color: white;
 }
 
+button {
+	background: white;
+	color: black;
+}
+
 @media (max-width: 1000px) {
 	:root {
 		--zoom: 0.75;
