@@ -91,6 +91,18 @@
 		flex-direction: column;
 	}
 
+	.form-container form * {
+		font-size: 1.1rem;
+		font-family: inherit;
+	}
+
+	.form-container form input {
+		border-radius: 20px;
+		padding: 8px;
+		border: none;
+		outline: none;
+	}
+
 	.form-container p {
 		margin: 0;
 	}

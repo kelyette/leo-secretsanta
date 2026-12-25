@@ -34,6 +34,7 @@
 
 	const snowCount = 100;
 	const fallDuration = 10;
+	let snowEnabled = $state(true);
 
 	const music = createSound(() => ({
 		src: '/music.mp3',
@@ -85,6 +86,20 @@
 		);
 		background-size: 200% 200%;
 		animation: background-anim 20s linear infinite
+	}
+
+	.toggle-snow {
+		position: fixed;
+		font-family: inherit;
+		background: white;
+		border: none;
+		border-radius: 20px;
+		font-size: 0.9rem;
+		z-index: 999;
+		margin: 5px;
+		padding: 6px;
+		bottom: 0;
+		right: 0;
 	}
 
 	/* .submit-data {
@@ -146,6 +161,7 @@
 			effect={img.effect ? effects[img.effect] : undefined}
 		/>
 	{/each}
+	{#if snowEnabled}
 	{#each {length: snowCount} as _,i}
 		<Snow
 			size={roundTo(Math.random() * 5 + 10, 2)}
@@ -156,6 +172,8 @@
 			swayDelay={roundTo(-Math.random() * fallDuration, 2)}
 		/>
 	{/each}
+	{/if}
 	<Title/>
+	<button class="toggle-snow" onclick={() => snowEnabled = !snowEnabled}>{snowEnabled ? "Disable" : "Enable"} snow</button>
 	<!-- <button class="submit-data" onclick={save}>Save</button> -->
 </div>
