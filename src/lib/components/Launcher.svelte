@@ -13,7 +13,7 @@
 	let finalPos: Pos = { x: 0, y: 0 }
 	let items: Projectile[] = $state([]);
 	let nextId = $state(0);
-	const srcChoices: AssetPath[] = ['dog.png', 'kitty1.png', 'kitty2.png', 'kitty3.png', 'horse.png', 'piffy.png', 'smirk.png', 'fish1.png', 'fish2.png', 'fish3.png', 'fish4.png', 'fish5.png', 'fish6.png']
+	const srcChoices: AssetPath[] = ['dog.webp', 'kitty1.webp', 'kitty2.webp', 'kitty3.webp', 'horse.webp', 'piffy.webp', 'smirk.webp', 'fish1.webp', 'fish2.webp', 'fish3.webp', 'fish4.webp', 'fish5.webp', 'fish6.webp']
 	const radius = 400;
 
 	const getRandomTarget = (): Pos => {

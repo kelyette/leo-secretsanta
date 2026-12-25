@@ -19,6 +19,7 @@ html, body {
 @media (max-width: 1000px) {
 	:root {
 		--zoom: 0.75;
+		--viewport-height: calc(100dvh / var(--zoom));
 	}
 
 	body {
@@ -31,7 +32,8 @@ html, body {
 
 @media (max-width: 600px) {
 	:root {
-		--zoom: 0.6
+		--zoom: 0.6;
+		--viewport-height: calc(100dvh / var(--zoom));
 	}
 
 	body {

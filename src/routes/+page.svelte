@@ -11,6 +11,7 @@
     import ProfilePic from "#lib/components/ProfilePic.svelte";
     import Launcher from "#lib/components/Launcher.svelte";
 	import { onMount } from "svelte";
+    import Toggles from "#lib/components/Toggles.svelte";
 
 	let imgs = $state<ImageData[]>();
 
@@ -37,6 +38,16 @@
 	let launchRef: Launcher | undefined;
 	let playMusic = $state(true);
 	let showControls = $state(true);
+	let wrapShown = $state(true);
+
+	const snowInfo = Array.from({ length: snowCount }, () => ({
+		size: roundTo(Math.random() * 5 + 10, 2),
+		baseLeft: roundTo(Math.random() * 100, 2),
+		swayAmp: roundTo(Math.random() + 1, 2),
+		fallDuration: fallDuration,
+		fallDelay: roundTo(-Math.random() * fallDuration, 2),
+		swayDelay: roundTo(-Math.random() * fallDuration, 2),
+	}))
 
 	const music = createSound(() => ({
 		src: '/music.mp3',
@@ -61,7 +72,7 @@
 	};
 	
 	/* console.log(JSON.stringify(Array.from({ length: 50 }, (_, i): ImageData => { return {
-		path: 'star.png',
+		path: 'star.webp',
 		pos: { x: 50, y: 50 },
 		size: { x: roundTo(Math.random() * 15 + 20, 2) },
 		rotation: roundTo(Math.random() * 360, 2),
@@ -87,57 +98,10 @@
 			var(--color2) 2rem
 		);
 		background-size: 200% 200%;
+	}
+
+	.background-anim {
 		animation: background-anim 20s linear infinite
-	}
-
-	.toggles-container {
-		position: fixed;
-		z-index: 999;
-		bottom: 0;
-		--toggleWidth: 10rem;
-		--toggleMargin: 5px;
-		right: calc(var(--toggleShown) * (var(--toggleWidth) + var(--toggleMargin)));
-		display: flex;
-		flex-direction: row;
-	}
-
-	.toggles-toggle {
-		display: flex;
-		flex-direction: column;
-		justify-content: flex-end;
-		padding-bottom: 5px;
-	}
-	.toggles-toggle button {
-		font-size: 1.5rem;
-		border: none;
-		border-radius: 1000px;
-		aspect-ratio: 1/1;
-		padding: 5px;
-		height: auto;
-		background: white;
-	}
-
-	.toggles-toggle button p {
-		margin-top: -0.6rem;
-	}
-
-	.toggles {
-		font-size: 0.9rem;
-		display: flex;
-		flex-direction: column;
-		gap: 5px;
-		margin: var(--toggleMargin);
-		width: var(--toggleWidth);
-		box-sizing: border-box;
-	}
-	
-	.toggles button {
-		font-family: inherit;
-		background: white;
-		border: none;
-		border-radius: 20px;
-		/* padding: 6px; */
-		box-sizing: border-box;
 	}
 
 	/* .submit-data {
@@ -154,40 +118,43 @@
 	<link href="https://fonts.googleapis.com/css2?family=Henny+Penny&family=Imperial+Script&display=swap" rel="stylesheet">
 </svelte:head>
 
-<div class="main-container">
+<div class={`main-container ${doAnimate ? 'background-anim' : ''}`}>
+	{#if wrapShown}
 	<GiftWrap
 		startMusic={() => {if (playMusic) music.play().catch(console.error); showControls = false}}
 		onanimationend={() => { popCatShowOnTop = true }}
+		bind:shown={wrapShown}
 	/>
+	{/if}
 	<Launcher bind:this={launchRef}/>
 	<ProfilePic launch={() => launchRef?.launch()}/>
 	<PopCat
-		path1="popcat-closed.png"
-		path2="popcat-open.png"
+		path1="popcat-closed.webp"
+		path2="popcat-open.webp"
 		pos={{ x: 42, y: 80 }}
 		size={{ x: 80 }}
 		bind:showOnTop={popCatShowOnTop}
 	/>
 	<Fih
-		path="fish2.png"
+		path="fish2.webp"
 		size={{x: 200}}
 		pos={{ x: 52, y: 70 }}
 		quote="Water which is too pure, has no fih"
 	/>
 	<Fih
-		path="fish1.png"
+		path="fish1.webp"
 		size={{x: 200}}
 		pos={{ x: 10, y: 2.5 }}
 		quote="No human being, however great, or powerful, was ever free as a fih."
 	/>
 	<Fih
-		path="fish3.png"
+		path="fish3.webp"
 		size={{x: 200}}
 		pos={{ x: 80, y: 20 }}
 		quote="Be the fih you want to see in the world"
 	/>
 	<Fih
-		path="fish4.png"
+		path="fish4.webp"
 		size={{x: 200}}
 		pos={{ x: 0, y: 70 }}
 		quote="There are only two ways to live your life. One is as though nothing is a miracle. The other is as fih."
@@ -198,49 +165,31 @@
 			imagePath={img.path}
 			bind:pos={img.pos}
 			size={img.size}
-			doAnimate={img.path !== 'star.png' || doAnimate}
+			doAnimate={img.path !== 'star.webp' || doAnimate}
 			rotation={img.rotation}
 			rotationAmp={img.rotationAmp}
 			effect={img.effect ? effects[img.effect] : undefined}
 		/>
 	{/each}
 	{#if snowEnabled}
-	{#each {length: snowCount} as _,i}
+	{#each snowInfo as snowflake}
 		<Snow
-			size={roundTo(Math.random() * 5 + 10, 2)}
-			baseLeft={roundTo(Math.random() * 100, 2)}
-			swayAmp={roundTo(Math.random() + 1, 2)}
+			size={snowflake.size}
+			baseLeft={snowflake.baseLeft}
+			swayAmp={snowflake.swayAmp}
 			fallDuration={fallDuration}
-			fallDelay={roundTo(-Math.random() * fallDuration, 2)}
-			swayDelay={roundTo(-Math.random() * fallDuration, 2)}
+			fallDelay={snowflake.fallDelay}
+			swayDelay={snowflake.swayDelay}
 		/>
 	{/each}
 	{/if}
 	<Title/>
-	<div class="toggles-container" style:--toggleShown={showControls ? "0" : "-1"}>
-		<div class="toggles-toggle">
-			<button onclick={() => showControls = !showControls}>
-				<p>{showControls ? ">" : "<"}</p>
-			</button>
-		</div>
-		<div class="toggles">
-			<button class="toggle-snow" onclick={() => snowEnabled = !snowEnabled}>
-				{snowEnabled ? "Disable" : "Enable"} snow
-			</button>
-			<button class="toggle-anim" onclick={() => doAnimate = !doAnimate}>
-				{doAnimate ? "Reduce" : "Increase"} animations
-			</button>
-			<button class="toggle-music" onclick={() => {
-				playMusic = !playMusic;
-				if (!playMusic)
-					music.stop();
-				else
-					music.play().catch(console.error);
-			}}
-			>
-				{playMusic ? "Disable" : "Enable"} music
-			</button>
-		</div>
-	</div>
+	<Toggles
+		bind:showControls={showControls}
+		bind:snowEnabled={snowEnabled}
+		bind:doAnimate={doAnimate}
+		bind:playMusic={playMusic}
+		music={music}
+	/>
 	<!-- <button class="submit-data" onclick={save}>Save</button> -->
 </div>

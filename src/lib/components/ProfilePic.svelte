@@ -73,5 +73,5 @@
 	alt="pfp"
 	onmousedown={onClick}
 	ontouchstart={onClick}
-	style:--size={size}px
+	style:--size=15rem
 >

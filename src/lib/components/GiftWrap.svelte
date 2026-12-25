@@ -1,7 +1,11 @@
 <script lang="ts">
     import { createSound } from "svelte-sound";
 
-	let { startMusic, onanimationend } = $props();
+	let {
+		startMusic,
+		onanimationend,
+		shown = $bindable(true)
+	 } = $props();
 	let opened = $state(false);
 	let name = $state("");
 	let entered = $state<null | boolean>(null);
@@ -34,13 +38,13 @@
 	}
 
 	@keyframes openleft {
-		from { left: 0%; }
-		to   { left: -50%; }
+		from { transform: translateX(0%); }
+		to   { transform: translateX(-100%); }
 	}
 
 	@keyframes openright {
-		from { left: 50%; }
-		to   { left: 100%; }
+		from { transform: translateX(0%); }
+		to   { transform: translateX(100%); }
 	}
 
 	.left-pane,
@@ -147,7 +151,7 @@
 <div
 	class={`left-pane ${opened ? "open-left" : ""}`}
 	onclick={() => opened = true }
-	onanimationend={onanimationend}
+	onanimationend={() => { onanimationend(); shown = false }}
 ></div>
 <div
 	class={`right-pane ${opened ? "open-right" : ""}`}

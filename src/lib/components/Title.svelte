@@ -32,8 +32,7 @@
 	h1.title {
 		user-select: none;
 		color: #fff;
-		text-shadow: 0px 0px 4px #898989;
-		font-size: 52px;
+		font-size: 4rem;
 		rotate: -2deg;
 		animation: title-anim 1.5s steps(4, end) infinite;
 	}
@@ -43,9 +42,9 @@
 	}
 
 	@keyframes title-anim {
-		0%   { font-size: 56px; rotate: -1deg; }
-		50%  { font-size: 59px; rotate: 1deg; }
-		100% { font-size: 56px; rotate: -1deg; }
+		0%   { transform: rotate(-1deg) scale(1); }
+		50%  { transform: rotate(1deg) scale(1.1); }
+		100% { transform: rotate(-1deg) scale(1.05); }
 	}
 </style>
 
