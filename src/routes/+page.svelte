@@ -127,6 +127,7 @@
 		bind:shown={wrapShown}
 	/>
 	{/if}
+	<Title/>
 	<Launcher bind:this={launchRef}/>
 	<ProfilePic launch={() => launchRef?.launch()}/>
 	<PopCat
@@ -184,7 +185,6 @@
 		/>
 	{/each}
 	{/if}
-	<Title/>
 	<Toggles
 		bind:showControls={showControls}
 		bind:snowEnabled={snowEnabled}

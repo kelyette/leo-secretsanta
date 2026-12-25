@@ -23,22 +23,22 @@
 <style>
 	.title-box {
 		position: fixed;
-		top: 10%;
+		z-index: 50;
+		top: 15%;
 		width: 100%;
 		display: flex;
 		justify-content: center;
+		pointer-events: none;
 	}
 
 	h1.title {
+		pointer-events: all;
+		margin: 0;
 		user-select: none;
 		color: #fff;
 		font-size: 4rem;
 		rotate: -2deg;
 		animation: title-anim 1.5s steps(4, end) infinite;
-	}
-
-	h1.title:hover {
-		transform: scale(110%, 110%);
 	}
 
 	@keyframes title-anim {
