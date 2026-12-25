@@ -67,11 +67,11 @@
 	}
 </style>
 
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <img
 	class="image"
 	src={asset('pfp.webp')}
 	alt="pfp"
 	onmousedown={onClick}
+	ontouchstart={onClick}
 	style:--size={size}px
 >

@@ -1,7 +1,7 @@
 <script>
     import { asset } from "$app/paths";
 
-	let { shown = $bindable(false) } = $props();
+	let { shown = $bindable(false), onclick = undefined } = $props();
 	let runId = $state(0);
 	let wasShown = $state(false);
 	let src = $derived(`${asset('confetti.gif')}?run=${runId}`)
@@ -43,6 +43,6 @@
 
 {#if shown}
 <div class="container">
-	<img src={src} alt="">
+	<img src={src} alt="" onclick={onclick}>
 </div>
 {/if}

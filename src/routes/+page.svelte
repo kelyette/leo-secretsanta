@@ -12,10 +12,7 @@
     import Launcher from "#lib/components/Launcher.svelte";
 	import { onMount } from "svelte";
 
-	// svelte-ignore state_referenced_locally
 	let imgs = $state<ImageData[]>();
-	let status = $state('');
-	let launchRef: Launcher | undefined;
 
 	onMount(async () => {
 		const res = await fetch('/image-data.json');
@@ -36,6 +33,10 @@
 	const fallDuration = 10;
 	let snowEnabled = $state(true);
 	let doAnimate = $state(true);
+	let popCatShowOnTop = $state(false);
+	let launchRef: Launcher | undefined;
+	let playMusic = $state(true);
+	let showControls = $state(true);
 
 	const music = createSound(() => ({
 		src: '/music.mp3',
@@ -89,16 +90,45 @@
 		animation: background-anim 20s linear infinite
 	}
 
-	.toggles {
+	.toggles-container {
 		position: fixed;
-		font-size: 0.9rem;
 		z-index: 999;
 		bottom: 0;
-		right: 0;
+		--toggleWidth: 10rem;
+		--toggleMargin: 5px;
+		right: calc(var(--toggleShown) * (var(--toggleWidth) + var(--toggleMargin)));
+		display: flex;
+		flex-direction: row;
+	}
+
+	.toggles-toggle {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		padding-bottom: 5px;
+	}
+	.toggles-toggle button {
+		font-size: 1.5rem;
+		border: none;
+		border-radius: 1000px;
+		aspect-ratio: 1/1;
+		padding: 5px;
+		height: auto;
+		background: white;
+	}
+
+	.toggles-toggle button p {
+		margin-top: -0.6rem;
+	}
+
+	.toggles {
+		font-size: 0.9rem;
 		display: flex;
 		flex-direction: column;
 		gap: 5px;
-		margin: 5px;
+		margin: var(--toggleMargin);
+		width: var(--toggleWidth);
+		box-sizing: border-box;
 	}
 	
 	.toggles button {
@@ -106,7 +136,8 @@
 		background: white;
 		border: none;
 		border-radius: 20px;
-		padding: 6px;
+		/* padding: 6px; */
+		box-sizing: border-box;
 	}
 
 	/* .submit-data {
@@ -124,9 +155,19 @@
 </svelte:head>
 
 <div class="main-container">
-	<GiftWrap startMusic={() => music.play().catch(console.error)}/>
+	<GiftWrap
+		startMusic={() => {if (playMusic) music.play().catch(console.error)}}
+		onanimationend={() => { popCatShowOnTop = true; showControls = false }}
+	/>
 	<Launcher bind:this={launchRef}/>
 	<ProfilePic launch={() => launchRef?.launch()}/>
+	<PopCat
+		path1="popcat-closed.png"
+		path2="popcat-open.png"
+		pos={{ x: 42, y: 80 }}
+		size={{ x: 80 }}
+		bind:showOnTop={popCatShowOnTop}
+	/>
 	<Fih
 		path="fish2.png"
 		size={{x: 200}}
@@ -150,12 +191,6 @@
 		size={{x: 200}}
 		pos={{ x: 0, y: 70 }}
 		quote="There are only two ways to live your life. One is as though nothing is a miracle. The other is as fih."
-	/>
-	<PopCat
-		path1="popcat-closed.png"
-		path2="popcat-open.png"
-		pos={{ x: 42, y: 80 }}
-		size={{ x: 80 }}
 	/>
 	{#each imgs as img, i}
 		<Image
@@ -182,9 +217,30 @@
 	{/each}
 	{/if}
 	<Title/>
-	<div class="toggles">
-		<button class="toggle-snow" onclick={() => snowEnabled = !snowEnabled}>{snowEnabled ? "Disable" : "Enable"} snow</button>
-		<button class="toggle-anim" onclick={() => doAnimate = !doAnimate}>{doAnimate ? "Reduce" : "Increase"} animations</button>
+	<div class="toggles-container" style:--toggleShown={showControls ? "0" : "-1"}>
+		<div class="toggles-toggle">
+			<button onclick={() => showControls = !showControls}>
+				<p>{showControls ? ">" : "<"}</p>
+			</button>
+		</div>
+		<div class="toggles">
+			<button class="toggle-snow" onclick={() => snowEnabled = !snowEnabled}>
+				{snowEnabled ? "Disable" : "Enable"} snow
+			</button>
+			<button class="toggle-anim" onclick={() => doAnimate = !doAnimate}>
+				{doAnimate ? "Reduce" : "Increase"} animations
+			</button>
+			<button class="toggle-music" onclick={() => {
+				playMusic = !playMusic;
+				if (!playMusic)
+					music.stop();
+				else
+					music.play().catch(console.error);
+			}}
+			>
+				{playMusic ? "Disable" : "Enable"} music
+			</button>
+		</div>
 	</div>
 	<!-- <button class="submit-data" onclick={save}>Save</button> -->
 </div>

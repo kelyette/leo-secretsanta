@@ -109,7 +109,6 @@
 	style:width={size.x}px
 	style:height={size.y ? `${size.y}px` : "auto"}
 >
-	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 	<img src={asset(path)} alt={path} onmousedown={onMouseDown}/>
 	{#if quoteOpen}
 	<div class="quote-container">

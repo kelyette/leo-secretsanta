@@ -10,19 +10,23 @@
 		path2,
 		pos,
 		size,
-		resetTime = 400
+		resetTime = 400,
+		showOnTop = $bindable(false)
 	}: {
 		path1: AssetPath,
 		path2: AssetPath,
 		pos: Pos,
 		size: { x: number, y?: number },
 		resetTime?: number
+		showOnTop?: boolean
 	} = $props();
 
 	let click = $state(false);
 	let clickCount = $state(0);
 	let scaleX = $derived<1 | -1>(pos.x > 50 ? -1 : 1);
-	const milestoneRate = 25;
+	let milestoneTimer: ReturnType<typeof setTimeout> | null = $state(null);
+	const milestoneRate = 20;
+	let milestoneShown = $state(false);
 
 	const reachedMilestone = () => (
 		clickCount && clickCount % milestoneRate == 0 || false
@@ -44,6 +48,8 @@
 			x: Math.random() * 90,
 			y: Math.random() * 90
 		}
+		if (pos.x > 92 && pos.y > 92)
+			moveRandom();
 	}
 
 	const onClick = () => {
@@ -51,8 +57,11 @@
 		click = true;
 		clickSound.play().catch(console.error)
 		clickCount++;
-		if (reachedMilestone())
+		if (reachedMilestone()) {
+			milestoneShown = true;
 			yaySound.play().catch(console.error);
+			milestoneTimer = setTimeout(() => milestoneShown = false, 4000);
+		}
 		moveRandom();
 		setTimeout(() => click = false, resetTime)
 	}
@@ -61,7 +70,7 @@
 <style>
 	.click-image {
 		position: fixed;
-		z-index: 60;
+		z-index: var(--zindex);
 	}
 
 	.click-image img {
@@ -106,10 +115,9 @@
 	style:width={size.x}px
 	style:height={size.y}px
 	style:--scaleX={scaleX}
+	style:--zindex={showOnTop ? 1000 : 60}
 >
 	{#if !click}
-	<!-- svelte-ignore a11y_click_events_have_key_events -->
-	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 	<img src={asset(path1)} alt="" onclick={onClick}>
 	{:else}
 	<img src={asset(path2)} alt="">
@@ -120,9 +128,12 @@
 	<p>Pop counter: {clickCount}</p>
 </div>
 {/if}
-<Confetti shown={reachedMilestone()}/>
-{#if reachedMilestone()}
-<div class="milestone-container">
+<Confetti
+	shown={reachedMilestone() && milestoneShown}
+	onclick={() => {milestoneShown = false; console.log("click")}}
+/>
+{#if reachedMilestone() && milestoneShown}
+<div class="milestone-container" onclick={() => milestoneShown = false}>
 	<div>
 		<h1>Reached {clickCount} pops!!!!</h1>
 	</div>

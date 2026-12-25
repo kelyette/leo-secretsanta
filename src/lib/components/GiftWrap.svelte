@@ -1,7 +1,7 @@
 <script lang="ts">
     import { createSound } from "svelte-sound";
 
-	let { startMusic } = $props();
+	let { startMusic, onanimationend } = $props();
 	let opened = $state(false);
 	let name = $state("");
 	let entered = $state<null | boolean>(null);
@@ -137,7 +137,12 @@
 	</div>
 </div>
 {/if}
-<!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events -->
-<div class={`left-pane ${opened ? "open-left" : ""}`} onclick={() => opened = true }></div>
-<!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events -->
-<div class={`right-pane ${opened ? "open-right" : ""}`} onclick={() => opened = true }></div>
+<div
+	class={`left-pane ${opened ? "open-left" : ""}`}
+	onclick={() => opened = true }
+	onanimationend={onanimationend}
+></div>
+<div
+	class={`right-pane ${opened ? "open-right" : ""}`}
+	onclick={() => opened = true }
+></div>
