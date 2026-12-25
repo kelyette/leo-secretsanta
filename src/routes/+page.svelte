@@ -156,8 +156,8 @@
 
 <div class="main-container">
 	<GiftWrap
-		startMusic={() => {if (playMusic) music.play().catch(console.error)}}
-		onanimationend={() => { popCatShowOnTop = true; showControls = false }}
+		startMusic={() => {if (playMusic) music.play().catch(console.error); showControls = false}}
+		onanimationend={() => { popCatShowOnTop = true }}
 	/>
 	<Launcher bind:this={launchRef}/>
 	<ProfilePic launch={() => launchRef?.launch()}/>

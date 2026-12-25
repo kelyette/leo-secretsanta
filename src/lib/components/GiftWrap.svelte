@@ -103,6 +103,13 @@
 		outline: none;
 	}
 
+	.form-container form button {
+		border-radius: 20px;
+		height: 100%;
+		background: white;
+		border: none;
+	}
+
 	.form-container p {
 		margin: 0;
 	}

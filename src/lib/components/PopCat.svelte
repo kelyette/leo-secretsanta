@@ -130,7 +130,7 @@
 {/if}
 <Confetti
 	shown={reachedMilestone() && milestoneShown}
-	onclick={() => {milestoneShown = false; console.log("click")}}
+	onclick={() => milestoneShown = false }
 />
 {#if reachedMilestone() && milestoneShown}
 <div class="milestone-container" onclick={() => milestoneShown = false}>
